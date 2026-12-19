@@ -1,7 +1,7 @@
 // Playwright smoke tests for the browser-only surfaces the node unit suite
 // can't reach: localStorage persistence, share-hash import, and player/editor UX.
 //
-// The `webServer` block builds and serves the app via shadow-cljs `npm run dev`
+// The `webServer` block builds and serves the app via shadow-cljs `pnpm dev`
 // (first compile can take ~a minute). Tests use the system Chrome (`channel:
 // 'chrome'`) so no Playwright browser download is needed.
 const { defineConfig } = require('@playwright/test');
@@ -27,7 +27,7 @@ module.exports = defineConfig({
   },
   projects: [{ name: 'chrome' }],
   webServer: {
-    command: 'npm run dev',
+    command: 'pnpm dev',
     // Wait on the COMPILED bundle, not the static index.html — dev-http serves
     // index.html immediately (before the ~45s first compile), so gating on it
     // races the build and the app boots with no JS. js/main.js exists only once

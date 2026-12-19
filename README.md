@@ -39,21 +39,21 @@ Function contracts are enforced with [malli](https://github.com/metosin/malli) +
 ## Develop
 
 ```bash
-npm install
-npm run dev      # shadow-cljs watch → http://localhost:8080/index.html
-npm test         # compile + run the cljs.test suite (node)
-npm run e2e      # Playwright browser smoke tests (boots the dev build itself)
-npm run release  # optimized build into public/js
+pnpm install
+pnpm dev         # shadow-cljs watch → http://localhost:8080/index.html
+pnpm test        # compile + run the cljs.test suite (node)
+pnpm e2e         # Playwright browser smoke tests (boots the dev build itself)
+pnpm release     # optimized build into public/js
 ```
 
-`npm run e2e` uses the system Chrome (`channel: 'chrome'`); its `webServer`
-config starts `npm run dev` automatically, so no separate server is needed.
+`pnpm e2e` uses the system Chrome (`channel: 'chrome'`); its `webServer`
+config starts `pnpm dev` automatically, so no separate server is needed.
 
 ## Deploy
 
 Deploys are **automatic**: every push to `main` runs
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which gates on
-`npm test`, builds an optimized release, and publishes it to the `gh-pages`
+`pnpm test`, builds an optimized release, and publishes it to the `gh-pages`
 branch (served at the live demo above). No manual build-and-push step. You can
 also trigger it by hand from the Actions tab (`workflow_dispatch`).
 
